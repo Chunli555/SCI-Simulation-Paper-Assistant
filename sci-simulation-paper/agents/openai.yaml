@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCI Simulation Paper Assistant"
+  short_description: "Draft and review simulation papers with MATLAB checks"
+  default_prompt: "Use $sci-simulation-paper to outline, verify, write and review a simulation paper."
