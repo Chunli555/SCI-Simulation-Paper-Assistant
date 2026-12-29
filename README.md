@@ -15,6 +15,10 @@ Trace each reported result back to a simulation case, a source file and a figure
 
 </div>
 
+> [!IMPORTANT]
+> **通过 Codex 调用本机 MATLAB 前**，请先在电脑上安装并激活 MATLAB，再安装 MATLAB MCP Server，并在 Codex 中配置、启用该服务。[查看连接检查步骤](#install)  
+> **Before using local MATLAB through MCP in Codex**, install and activate MATLAB on your computer, then install MATLAB MCP Server and enable it in Codex. [Check your connection](#install)
+
 ## 效果展示 · Gallery
 
 <table>
@@ -131,9 +135,29 @@ with section references, evidence and concrete changes.
 
 ## 安装方法 · Installation
 
-**准备环境 · Requirements**  
-使用支持 Skills 的 Codex。运行随附的 `.m` 文件需要 MATLAB。求解器、研究数据、全文访问权限及其他专业技能需另行准备。  
-Use Codex with skill support. Running the bundled `.m` files requires MATLAB. Supply your own project data, solver access and literature access. Optional specialist skills are installed separately.
+### 使用前准备 · Prerequisites
+
+使用 Codex 通过 MCP 自动运行 MATLAB 分析、回代和绘图前，请依次完成以下步骤。  
+Complete these steps before asking Codex to run MATLAB analyses, back-calculations or plots through MCP.
+
+1. **本机 MATLAB · Local MATLAB**  
+   在电脑上安装并激活 MATLAB，确认可以独立启动并运行 `version`。  
+   Install and activate MATLAB on your computer. Launch it and run `version`.
+2. **配置 Codex · Configure Codex**  
+   按 [MathWorks 官方指南](https://github.com/matlab/matlab-mcp-server) 安装 MATLAB MCP Server，在 Codex 中添加并启用该服务，使其连接本机 MATLAB。安装本 Skill 不会自动安装 MATLAB 或配置 MCP。  
+   Follow the [MathWorks installation guide](https://github.com/matlab/matlab-mcp-server), then add and enable the server in Codex for your local MATLAB installation. Installing this skill does not install MATLAB or configure MCP.
+3. **验证连接 · Verify the connection**  
+   在新的 Codex 会话中发送下方提示，确认工具返回实际版本号和计算结果 `4`。若连接失败，先检查服务状态和 MATLAB 路径。  
+   Send this prompt in a new Codex session. Check for the actual MATLAB version and the result `4`. If the connection fails, check the server status and MATLAB path.
+
+   ```text
+   请通过 MATLAB MCP 在本机 MATLAB 中执行 version 和 2+2，返回实际输出。若工具不可用，请说明原因。
+   Use MATLAB MCP to run version and 2+2 in local MATLAB. Return the actual output or report a connection failure.
+   ```
+
+**适用范围 · Scope**  
+仅使用论文框架、文献整理和英文润色功能时，无需 MATLAB 或 MCP。在 MATLAB 内手动运行下方自检也无需 MCP。研究数据、求解器和文献访问权限需自行准备。  
+Outlining, literature review and manuscript editing work without MATLAB or MCP. Running the self-test manually in MATLAB does not require MCP. Supply your own research data, solver access and literature access.
 
 ### A · ZIP 下载 / Download ZIP
 
